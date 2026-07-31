@@ -1,21 +1,17 @@
 #!/bin/bash
-
-echo "-------------------------------------------------------"
-echo "🛠️  Installation des dépendances pour l'IDS UNSW-NB15"
-echo "-------------------------------------------------------"
-
-# Mise à jour des dépôts
+echo "🛠️ Installation des dépendances pour l'IDS..."
 sudo apt-get update
+sudo apt-get install -y python3-pip python3-dev libatlas-base-dev gfortran python3-venv
 
-# Installation des dépendances système pour Python et les calculs
-echo "📦 Installation des paquets système..."
-sudo apt-get install -y python3-pip python3-dev libatlas-base-dev gfortran
+# Remonte à la racine du projet
+cd "$(dirname "$0")/.."
 
-# Installation des bibliothèques Python
-echo "🐍 Installation des bibliothèques Python via Pip..."
-pip3 install --upgrade pip
-pip3 install pandas numpy scikit-learn joblib matplotlib seaborn
+echo "🐍 Création de l'environnement virtuel 'idsenv'..."
+python3 -m venv idsenv
+source idsenv/bin/activate
 
-echo "-------------------------------------------------------"
-echo "✅ Installation terminée ! Vous pouvez lancer l'IDS."
-echo "-------------------------------------------------------"
+echo "📦 Installation des bibliothèques..."
+pip install --upgrade pip
+pip install pandas numpy scikit-learn joblib matplotlib seaborn xgboost flwr
+
+echo "✅ Installation terminée !"
