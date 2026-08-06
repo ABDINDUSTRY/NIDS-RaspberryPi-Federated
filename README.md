@@ -1,6 +1,5 @@
 # 🛡️Network Intrusion Detection System on edge (Raspberry Pi)
 
-## 📌 Overview
 This project implements a Network Intrusion Detection System (NIDS) designed for Edge computing, specifically deployed on a Raspberry Pi 4. It leverages a two-level machine learning pipeline to analyze network traffic in real-time and identify modern cyber threats using the UNSW-NB15 dataset.
 
 The system also integrates **Federated Learning** (via the Flower framework) to enable collaborative model training across multiple IDS nodes while ensuring raw data privacy.
